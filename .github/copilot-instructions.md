@@ -17,3 +17,9 @@ For this project, follow these guidelines:
 - Maintain a Christmas-themed design throughout the app.
 - Ensure proper typing for all props and state.
 - Follow standard React and TypeScript best practices.
+
+Tools and libraries to consider:
+- React for building the UI components.
+- Use material-ui (MUI) for pre-built React components and styling.
+- Project uses Vite as the build tool and development server.
+- Refer to package.json for project dependencies and scripts.
