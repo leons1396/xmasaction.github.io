@@ -1,7 +1,8 @@
-import { useMemo, useState } from 'react';
+import { useMemo, useRef, useState } from 'react';
 import { Box, CssBaseline, Snackbar, Alert, ThemeProvider } from '@mui/material';
 import { ActionCard } from './components/ActionCard';
 import { CardFocusModal } from './components/CardFocusModal';
+import { GrandFinaleOverlay } from './components/GrandFinaleOverlay';
 import { ProgressHeader } from './components/ProgressHeader';
 import { Snowfall } from './components/Snowfall';
 import { VltGate } from './components/VltGate';
@@ -13,7 +14,9 @@ function App() {
   const [role, setRole] = useState<RlCode | null>(() => rdRl());
   const [redeemed, setRedeemed] = useState<RdcMap>(() => ldSt());
   const [activeCardId, setActiveCardId] = useState<string | null>(null);
+  const [showFinale, setShowFinale] = useState(false);
   const [toast, setToast] = useState<string | null>(null);
+  const pendingFinaleRef = useRef(false);
 
   const totalCards = ACTION_CARDS.length;
   const remainingCount = useMemo(
@@ -32,12 +35,22 @@ function App() {
   };
 
   const handleLock = () => {
+    pendingFinaleRef.current = false;
+    setShowFinale(false);
     setActiveCardId(null);
     wrRl(null);
     setRole(null);
   };
 
   const handleRedeem = (cardId: string) => {
+    const completesAll =
+      !redeemed[cardId] &&
+      ACTION_CARDS.every((c) => c.id === cardId || Boolean(redeemed[c.id]));
+
+    if (completesAll) {
+      pendingFinaleRef.current = true;
+    }
+
     setRedeemed((prev) => {
       if (prev[cardId]) return prev;
       const next: RdcMap = {
@@ -56,8 +69,18 @@ function App() {
     }
   };
 
+  const handleModalClose = () => {
+    setActiveCardId(null);
+    if (pendingFinaleRef.current) {
+      pendingFinaleRef.current = false;
+      setShowFinale(true);
+    }
+  };
+
   const handleRollbackCard = (cardId: string) => {
     if (role !== 'SNT') return;
+    pendingFinaleRef.current = false;
+    setShowFinale(false);
     setRedeemed((prev) => {
       if (!prev[cardId]) return prev;
       const next = { ...prev };
@@ -70,6 +93,8 @@ function App() {
 
   const handleResetAll = () => {
     if (role !== 'SNT') return;
+    pendingFinaleRef.current = false;
+    setShowFinale(false);
     svSt({});
     setRedeemed({});
     setActiveCardId(null);
@@ -100,6 +125,7 @@ function App() {
             role={role}
             onLock={handleLock}
             onResetAll={handleResetAll}
+            onReplayFinale={() => setShowFinale(true)}
           />
 
           <Box
@@ -172,10 +198,12 @@ function App() {
             card={activeCard}
             redeemedAt={activeCard ? redeemed[activeCard.id]?.redeemedAt : undefined}
             isSanta={role === 'SNT'}
-            onClose={() => setActiveCardId(null)}
+            onClose={handleModalClose}
             onRedeem={handleRedeem}
             onRollback={handleRollbackCard}
           />
+
+          <GrandFinaleOverlay open={showFinale} onClose={() => setShowFinale(false)} />
         </Box>
       )}
 

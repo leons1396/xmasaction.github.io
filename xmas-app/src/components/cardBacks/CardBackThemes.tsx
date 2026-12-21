@@ -91,7 +91,7 @@ function SkyVoyageShell({ card, celebrating, onClose, children }: ShellProps) {
               textTransform: 'uppercase',
             }}
           >
-            Platzhalter
+            {card.backHeader ?? card.frontHint}
           </Typography>
         </Stack>
 
@@ -140,19 +140,21 @@ function SkyVoyageShell({ card, celebrating, onClose, children }: ShellProps) {
               fontWeight: 700,
             }}
           />
-          <Typography
-            variant="overline"
-            sx={{
-              position: 'absolute',
-              bottom: 8,
-              left: 14,
-              color: '#ffffff',
-              letterSpacing: '0.18em',
-              fontWeight: 700,
-            }}
-          >
-            {card.frontTitle}
-          </Typography>
+          {card.backCaption && (
+            <Typography
+              variant="overline"
+              sx={{
+                position: 'absolute',
+                bottom: 8,
+                left: 14,
+                color: '#ffffff',
+                letterSpacing: '0.18em',
+                fontWeight: 700,
+              }}
+            >
+              {card.backCaption}
+            </Typography>
+          )}
         </Box>
       </Box>
 
@@ -299,7 +301,7 @@ function CozyPolaroidShell({ card, celebrating, onClose, children }: ShellProps)
               whiteSpace: 'nowrap',
             }}
           >
-            ★ {card.motifLabel.toUpperCase()} ★
+            ★ {(card.backHeader ?? card.motifLabel).toUpperCase()} ★
           </Box>
 
           <Box
@@ -340,7 +342,11 @@ function CozyPolaroidShell({ card, celebrating, onClose, children }: ShellProps)
               fontWeight: 600,
             }}
           >
-            ♥ {card.frontTitle} ♥
+            {card.backCaption
+              ? `♥ ${card.backCaption} ♥`
+              : card.frontHint !== card.motifLabel
+                ? `♥ ${card.frontHint} ♥`
+                : '♥'}
           </Typography>
         </Box>
       </Box>
@@ -414,19 +420,21 @@ function SnowglobeShell({ card, celebrating, onClose, children }: ShellProps) {
           <SnowCrystalIcon size={20} />
         </Box>
 
-        <Typography
-          variant="caption"
-          sx={{
-            display: 'block',
-            textAlign: 'center',
-            color: '#bde6f7',
-            letterSpacing: '0.2em',
-            fontWeight: 700,
-            mb: 1.5,
-          }}
-        >
-          ❄ Platzhalter ❄
-        </Typography>
+        {(card.backHeader || card.frontHint !== card.motifLabel) && (
+          <Typography
+            variant="caption"
+            sx={{
+              display: 'block',
+              textAlign: 'center',
+              color: '#bde6f7',
+              letterSpacing: '0.2em',
+              fontWeight: 700,
+              mb: 1.5,
+            }}
+          >
+            ❄ {(card.backHeader ?? card.frontHint).toUpperCase()} ❄
+          </Typography>
+        )}
 
         {/* Snowglobe Arch Frame */}
         <Box
@@ -489,7 +497,7 @@ function SnowglobeShell({ card, celebrating, onClose, children }: ShellProps) {
               fontSize: '0.68rem',
             }}
           >
-            {card.frontTitle.toUpperCase()}
+            {(card.backCaption ?? card.motifLabel).toUpperCase()}
           </Typography>
         </Box>
       </Box>
@@ -566,7 +574,7 @@ function AuroraNightShell({ card, celebrating, onClose, children }: ShellProps) 
               fontSize: '0.68rem',
             }}
           >
-            ✦ Platzhalter
+            ✦ {(card.backHeader ?? card.frontHint).toUpperCase()}
           </Typography>
         </Stack>
 
@@ -602,19 +610,21 @@ function AuroraNightShell({ card, celebrating, onClose, children }: ShellProps) 
                 'linear-gradient(180deg, rgba(6,19,26,0.12) 0%, rgba(6,19,26,0) 55%, rgba(6,19,26,0.78) 100%)',
             }}
           />
-          <Typography
-            variant="overline"
-            sx={{
-              position: 'absolute',
-              bottom: 8,
-              left: 14,
-              color: '#f7e1a0',
-              letterSpacing: '0.18em',
-              fontWeight: 700,
-            }}
-          >
-            ✦ {card.frontTitle}
-          </Typography>
+          {(card.backCaption || card.motifLabel !== card.frontHint) && (
+            <Typography
+              variant="overline"
+              sx={{
+                position: 'absolute',
+                bottom: 8,
+                left: 14,
+                color: '#f7e1a0',
+                letterSpacing: '0.18em',
+                fontWeight: 700,
+              }}
+            >
+              ✦ {card.backCaption ?? card.motifLabel}
+            </Typography>
+          )}
         </Box>
 
         {/* Christmas Star Divider */}
@@ -710,9 +720,10 @@ function ParchmentSealShell({ card, celebrating, onClose, children }: ShellProps
               fontWeight: 700,
               mb: 1,
               pr: 4,
+              textTransform: 'uppercase',
             }}
           >
-            Platzhalter
+            {card.backHeader ?? card.frontHint}
           </Typography>
 
           <Box sx={{ position: 'relative' }}>
@@ -747,19 +758,21 @@ function ParchmentSealShell({ card, celebrating, onClose, children }: ShellProps
                     'linear-gradient(180deg, rgba(16,50,36,0.08) 0%, rgba(16,50,36,0) 60%, rgba(16,50,36,0.58) 100%)',
                 }}
               />
-              <Typography
-                variant="overline"
-                sx={{
-                  position: 'absolute',
-                  bottom: 8,
-                  left: 14,
-                  color: '#faf1de',
-                  letterSpacing: '0.16em',
-                  fontWeight: 700,
-                }}
-              >
-                {card.frontTitle}
-              </Typography>
+              {(card.backCaption || card.motifLabel !== card.frontHint) && (
+                <Typography
+                  variant="overline"
+                  sx={{
+                    position: 'absolute',
+                    bottom: 8,
+                    left: 14,
+                    color: '#faf1de',
+                    letterSpacing: '0.16em',
+                    fontWeight: 700,
+                  }}
+                >
+                  {card.backCaption ?? card.motifLabel}
+                </Typography>
+              )}
             </Box>
 
             <WaxSealSvg />

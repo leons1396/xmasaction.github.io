@@ -3,6 +3,7 @@ import AutoAwesomeIcon from '@mui/icons-material/AutoAwesome';
 import CheckCircleIcon from '@mui/icons-material/CheckCircle';
 import FavoriteIcon from '@mui/icons-material/Favorite';
 import LockIcon from '@mui/icons-material/Lock';
+import OpenInNewIcon from '@mui/icons-material/OpenInNew';
 import ReplayIcon from '@mui/icons-material/Replay';
 import {
   Box,
@@ -10,6 +11,7 @@ import {
   Checkbox,
   Dialog,
   FormControlLabel,
+  Link,
   Stack,
   Typography,
 } from '@mui/material';
@@ -37,6 +39,45 @@ const SPARKLES = [
   { sx: '0px', sy: '-115px', delay: '50ms' },
   { sx: '0px', sy: '105px', delay: '70ms' },
 ];
+
+function formatLinkLabel(rawUrl: string): string {
+  try {
+    const host = new URL(rawUrl).hostname.replace(/^www\./, '');
+    return `Mehr Infos ansehen (${host})`;
+  } catch {
+    return rawUrl;
+  }
+}
+
+function renderDescription(text: string, linkColor: string) {
+  const parts = text.split(/(https?:\/\/\S+)/g);
+  return parts.map((part, idx) => {
+    if (/^https?:\/\//.test(part)) {
+      return (
+        <Link
+          key={idx}
+          href={part}
+          target="_blank"
+          rel="noopener noreferrer"
+          underline="hover"
+          sx={{
+            display: 'inline-flex',
+            alignItems: 'center',
+            gap: 0.5,
+            mt: 0.75,
+            color: linkColor,
+            fontWeight: 600,
+            wordBreak: 'break-word',
+          }}
+        >
+          {formatLinkLabel(part)}
+          <OpenInNewIcon sx={{ fontSize: 15 }} />
+        </Link>
+      );
+    }
+    return part;
+  });
+}
 
 export function CardFocusModal({
   card,
@@ -145,9 +186,11 @@ export function CardFocusModal({
             lineHeight: 1.7,
             fontSize: { xs: '0.94rem', sm: '1rem' },
             mb: 2.5,
+            whiteSpace: 'pre-line',
+            overflowWrap: 'anywhere',
           }}
         >
-          {card.description}
+          {renderDescription(card.description, tone.confirmAccent)}
         </Typography>
 
         {isRedeemed && redeemedAt ? (

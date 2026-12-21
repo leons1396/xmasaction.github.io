@@ -143,6 +143,36 @@ body {
   }
 }
 
+@keyframes xmFinaleReveal {
+  0% {
+    opacity: 0;
+    transform: scale(0.84) translateY(16px);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1) translateY(0);
+  }
+}
+
+@keyframes xmHaloSpin {
+  from {
+    transform: rotate(0deg);
+  }
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+@keyframes xmTextShimmer {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
 .xm-shake {
   animation: xmShake 0.42s cubic-bezier(0.36, 0.07, 0.19, 0.97) both;
 }
@@ -175,6 +205,23 @@ body {
   animation: xmSnowDrift 4.8s ease-in-out infinite;
 }
 
+.xm-finale-card {
+  animation: xmFinaleReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.xm-halo-spin {
+  animation: xmHaloSpin 22s linear infinite;
+}
+
+.xm-shimmer-title {
+  background: linear-gradient(120deg, #f5df9d 0%, #fff8e2 35%, #d9b563 65%, #f5df9d 100%);
+  background-size: 220% 220%;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: xmTextShimmer 5s ease-in-out infinite;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .xm-shake,
   .xm-flip-enter,
@@ -182,7 +229,10 @@ body {
   .xm-aurora-ribbon,
   .xm-bulb-a,
   .xm-bulb-b,
-  .xm-snow-float {
+  .xm-snow-float,
+  .xm-finale-card,
+  .xm-halo-spin,
+  .xm-shimmer-title {
     animation: none !important;
   }
 }

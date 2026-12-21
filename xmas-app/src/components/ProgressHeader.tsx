@@ -11,6 +11,7 @@ interface ProgressHeaderProps {
   readonly role: RlCode;
   readonly onLock: () => void;
   readonly onResetAll: () => void;
+  readonly onReplayFinale: () => void;
 }
 
 export function ProgressHeader({
@@ -19,6 +20,7 @@ export function ProgressHeader({
   role,
   onLock,
   onResetAll,
+  onReplayFinale,
 }: ProgressHeaderProps) {
   const isSanta = role === 'SNT';
   const redeemedCount = total - remaining;
@@ -182,6 +184,29 @@ export function ProgressHeader({
               {remaining} von {total} übrig
             </Typography>
           </Box>
+
+          {remaining === 0 && (
+            <Button
+              size="small"
+              variant="outlined"
+              startIcon={<AutoAwesomeIcon fontSize="small" />}
+              onClick={onReplayFinale}
+              sx={{
+                minHeight: 34,
+                px: 1.75,
+                borderRadius: 999,
+                borderColor: 'rgba(245, 223, 157, 0.55)',
+                color: 'primary.light',
+                bgcolor: 'rgba(217, 181, 99, 0.14)',
+                '&:hover': {
+                  borderColor: 'primary.light',
+                  bgcolor: 'rgba(217, 181, 99, 0.24)',
+                },
+              }}
+            >
+              Finale ansehen
+            </Button>
+          )}
 
           {isSanta && redeemedCount > 0 && (
             <Typography
